@@ -37,6 +37,13 @@
           <li><a href="ninjadcc.html">Overview</a></li>
         </ul>
       </div>
+
+      <div class="nav-section">
+        <div class="nav-title">Tool</div>
+        <ul class="nav-list">
+          <li><a href="steps-per-mm.html">Pulse Equivalent Calculator</a></li>
+        </ul>
+      </div>
     </aside>
 
     <main class="content">
@@ -72,6 +79,7 @@
 
       <h2>Understanding Stepper Pulse</h2>
       <p><strong>Stepper Pulse</strong> is the number of controller pulses required to move the fence by 1 mm. Its correct value depends on the motor driver, gearing, and whether the machine uses a ball screw, lead screw, or rack-and-pinion drive.</p>
+      <p>To estimate the initial value, enter your drive mechanism, motor, driver settings, and reduction ratio in the <a href="steps-per-mm.html">Pulse Equivalent Calculator</a>. For G1 <strong>Stepper Pulse</strong>, use the <strong>Steps / mm</strong> row (pulses/mm). The main result (mm/pulse) is the reciprocal. Verify the estimate by measuring fence travel as described above.</p>
       <p>For example, the default value <span class="code">256</span> means the controller sends 256 pulses for 1 mm of commanded travel. The original G1 design recommends a value above 200 where the mechanics and driver configuration allow it, because this provides finer command resolution.</p>
 
       <h2>Default motion values</h2>

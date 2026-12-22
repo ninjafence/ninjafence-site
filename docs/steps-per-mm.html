@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse Equivalent Calculator · NinjaFence</title>
+<style>
+  /* Scoped to #nf-calc so it embeds cleanly inside ninjafence.cc/docs/tools/ */
+  #nf-calc, #nf-calc * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f6f9;
+    color: #0f172a;
+    font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  #nf-calc {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 20px 52px;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  #nf-calc .nf-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  #nf-calc .nf-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #475569;
+    text-decoration: none;
+    margin-bottom: 6px;
+    transition: color .15s;
+  }
+  #nf-calc .nf-back:hover { color: #2563eb; }
+  #nf-calc h1 {
+    font-size: clamp(24px, 3.8vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    margin: 0;
+    line-height: 1.2;
+    color: #0f172a;
+  }
+  #nf-calc .nf-subtitle {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #64748b;
+  }
+  #nf-calc button, #nf-calc select, #nf-calc input {
+    font: inherit;
+    color: inherit;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 9px;
+    padding: 10px 11px;
+    min-width: 0;
+  }
+  #nf-calc button, #nf-calc select { cursor: pointer; }
+  #nf-calc button:hover, #nf-calc input:focus, #nf-calc select:focus {
+    border-color: #2563eb;
+    outline: 2px solid #2563eb26;
+  }
+  #nf-calc button {
+    font-weight: 600;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  #nf-calc .nf-reset {
+    font-size: 13px;
+    padding: 7px 14px;
+    color: #334155;
+    background: #fff;
+    border-color: #cbd5e1;
+  }
+  #nf-calc .nf-reset:hover {
+    border-color: #f97316;
+    color: #c2410c;
+    outline-color: #f9731626;
+  }
+  #nf-calc article {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  #nf-calc section, #nf-calc aside {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  #nf-calc h2 {
+    font-size: 16.5px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    color: #0f172a;
+  }
+  #nf-calc h2 span {
+    color: #2563eb;
+    font: 700 13.5px ui-monospace, SFMono-Regular, monospace;
+    margin-right: 10px;
+  }
+  #nf-calc .grid, #nf-calc .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #nf-calc .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #nf-calc .tabs {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  #nf-calc .tabs button {
+    padding: 11px 6px;
+    font-size: 13px;
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #334155;
+  }
+  #nf-calc .tabs button:hover {
+    background: #eff6ff;
+    border-color: #60a5fa;
+  }
+  #nf-calc .tabs svg {
+    display: block;
+    width: 64px;
+    margin: 0 auto 6px;
+  }
+  #nf-calc .tabs button.active {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #2563eb;
+    box-shadow: inset 0 0 0 1px #2563eb;
+  }
+  #nf-calc .presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 12px;
+  }
+  #nf-calc .presets span {
+    font-size: 12px;
+    color: #64748b;
+    margin-right: 2px;
+  }
+  #nf-calc .presets button {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    color: #334155;
+  }
+  #nf-calc .presets button:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+  }
+  #nf-calc label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+  #nf-calc input, #nf-calc select {
+    width: 100%;
+    margin-top: 6px;
+    font-size: 15.5px;
+    color: #0f172a;
+  }
+  #nf-calc input { font-family: ui-monospace, SFMono-Regular, monospace; }
+  #nf-calc select { margin: 0 0 12px; }
+  #nf-calc input.invalid, #nf-calc input:invalid {
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+  #nf-calc input.invalid:focus, #nf-calc input:invalid:focus {
+    outline: 2px solid #dc262626;
+  }
+  #nf-calc small {
+    display: block;
+    color: #64748b;
+    margin-top: 9px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  #nf-calc hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 20px 0;
+  }
+  /* Result Panel: NinjaFence Deep Slate Navy + Orange & Blue Accents */
+  #nf-calc aside {
+    background: #1e293b;
+    color: #f8fafc;
+    border-color: #0f172a;
+    overflow-wrap: anywhere;
+  }
+  #nf-calc aside h2 { color: #f8fafc; }
+  #nf-calc aside small { color: #94a3b8; }
+  #nf-calc .primary-val {
+    display: block;
+    font: 700 clamp(28px, 4vw, 42px)/1.2 ui-monospace, SFMono-Regular, monospace;
+    color: #fb923c;
+    margin-top: 8px;
+  }
+  #nf-calc .sub-val {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    margin-top: 3px;
+    display: block;
+  }
+  #nf-calc .sub-val b {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    color: #ffffff;
+  }
+  #nf-calc aside button.btn-primary {
+    width: 100%;
+    margin: 18px 0 8px;
+    background: #f97316;
+    color: #ffffff;
+    border: none;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  #nf-calc aside button.btn-primary:hover {
+    background: #ea580c;
+    outline: 2px solid #f9731644;
+  }
+  #nf-calc .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 0;
+    border-bottom: 1px solid #334155;
+    font-size: 13.5px;
+    color: #cbd5e1;
+  }
+  #nf-calc .row b {
+    font: 600 14.5px ui-monospace, SFMono-Regular, monospace;
+    text-align: right;
+    color: #f8fafc;
+  }
+  #nf-calc details { margin: 16px 0; }
+  #nf-calc summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+  #nf-calc .math-box {
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    color: #e2e8f0;
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 10px 12px;
+    border-radius: 9px;
+    margin: 8px 0 0;
+    line-height: 1.65;
+  }
+  #nf-calc .error-msg {
+    color: #fecaca;
+    background: rgba(220, 38, 38, 0.2);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    margin: 10px 0 0;
+  }
+  #nf-calc .cta-box {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #334155;
+    font-size: 12.5px;
+    color: #94a3b8;
+    line-height: 1.55;
+  }
+  #nf-calc .cta-box a {
+    color: #60a5fa;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  #nf-calc .cta-box a:hover { color: #93c5fd; }
+  #nf-calc [hidden] { display: none !important; }
+  @media (max-width: 760px) {
+    #nf-calc { padding: 16px 14px 40px; }
+    #nf-calc article { grid-template-columns: 1fr; gap: 14px; }
+    #nf-calc .tabs button { font-size: 12px; }
+    #nf-calc .grid, #nf-calc .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+    #nf-calc .row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div id="nf-calc">
+  <div class="nf-header">
+    <div>
+      <a class="nf-back" href="index.html">← Back to Docs</a>
+      <h1>Pulse Equivalent Calculator</h1>
+      <p class="nf-subtitle">Calculate stepper motor pulse equivalent (<b>mm/pulse</b>) to configure your NinjaFence controller.</p>
+    </div>
+    <button type="button" class="nf-reset" id="nf-reset">Reset</button>
+  </div>
+
+  <article>
+    <section>
+      <h2><span>01</span><i style="font-style:normal">Drive mechanism</i></h2>
+      <div class="tabs" id="nf-tabs"></div>
+      <div id="nf-mech-presets" class="presets"></div>
+      <div id="nf-mechanics"></div>
+      <hr>
+      <h2><span>02</span><i style="font-style:normal">Motor &amp; driver</i></h2>
+      <select id="nf-mode" aria-label="Driver input mode">
+        <option>Step angle × microstepping</option>
+        <option>Enter driver pulses per revolution</option>
+      </select>
+      <div id="nf-motor-presets" class="presets"></div>
+      <div id="nf-motor"></div>
+      <hr>
+      <h2><span>03</span><i style="font-style:normal">Reduction ratio</i></h2>
+      <div id="nf-ratio"></div>
+      <small>Direct drive = 1 to 1. For 3× reduction, enter 3 and 1.</small>
+    </section>
+
+    <aside>
+      <h2>Controller settings</h2>
+      <div id="nf-result" aria-live="polite"></div>
+      <button type="button" class="btn-primary" id="nf-copy-equiv">Copy pulse equivalent (mm/pulse)</button>
+      <div id="nf-metrics"></div>
+      <details open>
+        <summary>Calculation</summary>
+        <p class="math-box" id="nf-math"></p>
+      </details>
+      <small>One STEP pulse counts as one step. Theoretical resolution excludes backlash, missed steps and mechanical errors. Verify travel before use.</small>
+      <div class="cta-box">
+        Need help calibrating <b>NinjaFence</b>?<br>
+        See the <a href="calibration.html">Calibration Guide</a> or visit the <a href="https://ninjafence.discourse.group/" target="_blank" rel="noopener noreferrer">Community Forum</a>.
+      </div>
+    </aside>
+  </article>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('nf-calc');
+  const $ = id => document.getElementById(id);
+  let drive = 0;
+  let lastSteps = 0;
+  let lastEquiv = 0;
+
+  // Format without scientific notation for easy pasting into controllers
+  function fmtPlain(n, maxDec = 6) {
+    if (!Number.isFinite(n)) return '';
+    if (n === 0) return '0';
+    const abs = Math.abs(n);
+    if (abs >= 1e9) return Math.round(n).toString();
+    const fixed = n.toFixed(maxDec);
+    return fixed.includes('.') ? fixed.replace(/\.?0+$/, '') : fixed;
+  }
+
+  function isExact(a, b) {
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+    return Math.abs(a - b) < 1e-10;
+  }
+
+  function eqSign(raw, shownStr) {
+    const parsed = Number(shownStr);
+    return isExact(raw, parsed) ? '=' : '≈';
+  }
+
+  const names = [
+    'Lead screw',
+    'Timing belt',
+    'Rack & pinion'
+  ];
+
+  const paths = [
+    'M4 11H60V23H4Z ' + Array.from({ length: 8 }, (_, i) => 'M' + (5 + i * 6) + ' 23l6 -12').join(' '),
+    'M14 6H50a11 11 0 0 1 0 22H14a11 11 0 0 1 0 -22 M14 13a4 4 0 1 0 .01 0 M50 13a4 4 0 1 0 .01 0',
+    'M3 30H61 M4 26' + 'v-4h4v4h4'.repeat(7) + ' M32 4a9 9 0 1 0 .01 0 M32 10a3 3 0 1 0 .01 0 M32 1v3M20 13h3M41 13h3M24 5l2 2M40 5l-2 2'
+  ];
+
+  // [key, label, defaultVal, isInt, minVal, maxVal]
+  const fields = [
+    ['lead',     'Lead (mm/rev)',       5,    0, 0.0001],
+    ['pitch',    'Belt pitch (mm)',     2,    0, 0.0001],
+    ['pulley',   'Drive pulley teeth',  20,   1, 1],
+    ['module',   'Gear module (mm)',    1,    0, 0.0001],
+    ['teeth',    'Pinion teeth',        20,   1, 1],
+    ['helix',    'Helix angle (°)',     0,    0, 0, 60],
+    ['angle',    'Step angle (°)',      1.8,  0, 0.0001],
+    ['micro',    'Microsteps per step', 16,   1, 1],
+    ['ppr',      'Pulses / motor rev',  3200, 1, 1],
+    ['inputRev', 'Motor turns',         1,    0, 0.0001],
+    ['outRev',   'Output turns',        1,    0, 0.0001]
+  ];
+
+  const mechPresets = [
+    [
+      { label: 'T8×8', values: { lead: 8 } },
+      { label: 'T8×2', values: { lead: 2 } },
+      { label: 'SFU1605', values: { lead: 5 } },
+      { label: 'SFU1610', values: { lead: 10 } },
+      { label: '1/2"-10 ACME', values: { lead: 2.54 } }
+    ],
+    [
+      { label: 'GT2 20T', values: { pitch: 2, pulley: 20 } },
+      { label: 'GT2 16T', values: { pitch: 2, pulley: 16 } },
+      { label: 'HTD3M 20T', values: { pitch: 3, pulley: 20 } },
+      { label: 'HTD5M 20T', values: { pitch: 5, pulley: 20 } }
+    ],
+    [
+      { label: 'M1 20T (Spur)', values: { module: 1, teeth: 20, helix: 0 } },
+      { label: 'M1.5 20T (Spur)', values: { module: 1.5, teeth: 20, helix: 0 } },
+      { label: 'M2 20T (Spur)', values: { module: 2, teeth: 20, helix: 0 } },
+      { label: 'M1.5 20T 19.5° (Helical)', values: { module: 1.5, teeth: 20, helix: 19.5 } }
+    ]
+  ];
+
+  const motorPresets = [
+    [
+      { label: '1.8° / 16×', values: { angle: 1.8, micro: 16 } },
+      { label: '1.8° / 8×', values: { angle: 1.8, micro: 8 } },
+      { label: '1.8° / 32×', values: { angle: 1.8, micro: 32 } },
+      { label: '0.9° / 16×', values: { angle: 0.9, micro: 16 } }
+    ],
+    [
+      { label: '1600 PPR', values: { ppr: 1600 } },
+      { label: '3200 PPR', values: { ppr: 3200 } },
+      { label: '6400 PPR', values: { ppr: 6400 } },
+      { label: '10000 PPR', values: { ppr: 10000 } }
+    ]
+  ];
+
+  const vals = {};
+
+  function group(id, indices, hint, gridClass) {
+    const cls = gridClass || (indices.length > 1 ? 'grid' : '');
+    $(id).innerHTML =
+      '<div class="' + cls + '">' +
+      indices.map(i => {
+        const [key, title, d, isInt, minVal, maxVal] = fields[i];
+        const maxAttr = maxVal !== undefined ? ' max="' + maxVal + '"' : '';
+        return '<label>' + title +
+          '<input required type="number" id="nf-' + key + '" data-key="' + key + '"' +
+          ' step="' + (isInt ? '1' : 'any') + '"' +
+          ' min="' + minVal + '"' + maxAttr +
+          ' value="' + (vals[key] ?? d) + '"></label>';
+      }).join('') +
+      '</div>' + (hint ? '<small>' + hint + '</small>' : '');
+  }
+
+  function renderPresets(containerId, list) {
+    const el = $(containerId);
+    el.innerHTML = '<span>Presets:</span>' +
+      list.map((p, idx) =>
+        '<button type="button" data-pidx="' + idx + '">' + p.label + '</button>'
+      ).join('');
+    el.querySelectorAll('button').forEach(btn => {
+      btn.onclick = () => {
+        const p = list[+btn.dataset.pidx];
+        Object.entries(p.values).forEach(([k, v]) => {
+          vals[k] = String(v);
+          const inp = $('nf-' + k);
+          if (inp) inp.value = v;
+        });
+        calc();
+      };
+    });
+  }
+
+  function render() {
+    $('nf-tabs').innerHTML = names.map((n, i) =>
+      '<button type="button" aria-pressed="' + (drive === i) + '" class="' + (drive === i ? 'active' : '') + '">' +
+      '<svg viewBox="0 0 64 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="' + paths[i] + '"/></svg>' +
+      n + '</button>'
+    ).join('');
+    $('nf-tabs').querySelectorAll('button').forEach((b, i) => {
+      b.onclick = () => { drive = i; render(); };
+    });
+
+    const mechHints = [
+      'Lead = thread pitch × starts. A T8×8 screw travels 8 mm per turn (1 inch = 25.4 mm).',
+      'Use the pulley driving the belt attached to the carriage.',
+      'Set Helix angle to 0° for straight spur racks. For helical racks, L = π × m × z ÷ cos(β).'
+    ];
+    const mechFields = [[0], [1, 2], [3, 4, 5]][drive];
+    group('nf-mechanics', mechFields, mechHints[drive], drive === 2 ? 'grid-3' : undefined);
+    renderPresets('nf-mech-presets', mechPresets[drive]);
+
+    const direct = $('nf-mode').selectedIndex;
+    group(
+      'nf-motor',
+      direct ? [8] : [6, 7],
+      direct
+        ? 'Use the driver DIP-switch table for your motor. Microstepping is already included.'
+        : 'For 1/16 stepping, enter 16.'
+    );
+    renderPresets('nf-motor-presets', motorPresets[direct]);
+
+    group('nf-ratio', [9, 10]);
+
+    calc();
+  }
+
+  function calc() {
+    const v = k => +$('nf-' + k).value;
+    const direct = $('nf-mode').selectedIndex;
+    const inputs = [...root.querySelectorAll('input')];
+
+    let allValid = true;
+    inputs.forEach(inp => {
+      const k = inp.dataset.key;
+      const num = +inp.value;
+      const isHelix = k === 'helix';
+      const numOk = isHelix ? (Number.isFinite(num) && num >= 0 && num <= 60) : (Number.isFinite(num) && num > 0);
+      const valid = inp.checkValidity() && numOk && inp.value.trim() !== '';
+      inp.classList.toggle('invalid', !valid);
+      if (!valid) allValid = false;
+    });
+
+    const N = direct ? v('ppr') : (360 / v('angle')) * v('micro');
+    const r = v('inputRev') / v('outRev');
+    const helixRad = drive === 2 ? (v('helix') * Math.PI) / 180 : 0;
+    const L = drive === 0
+      ? v('lead')
+      : drive === 1
+        ? v('pitch') * v('pulley')
+        : (Math.PI * v('module') * v('teeth')) / Math.cos(helixRad);
+
+    lastSteps = N * r / L;
+    lastEquiv = 1 / lastSteps;
+
+    const ok = allValid && [N, r, L, lastSteps, lastEquiv, L / r, 1000 / lastSteps].every(n => Number.isFinite(n) && n > 0);
+    const copyBtn = $('nf-copy-equiv');
+    copyBtn.hidden = !ok;
+    copyBtn.textContent = 'Copy pulse equivalent (mm/pulse)';
+
+    if (!ok) {
+      $('nf-result').innerHTML = '<div class="error-msg">' +
+        'Enter valid positive numbers. Teeth, microsteps and PPR must be whole numbers; helix angle must be 0°–60°.' +
+        '</div>';
+      $('nf-metrics').innerHTML = '';
+      $('nf-math').innerHTML = '';
+      return;
+    }
+
+    const stepsStr = fmtPlain(lastSteps, 6);
+    const equivStr = fmtPlain(lastEquiv, 6);
+    const stepsPerInchStr = fmtPlain(lastSteps * 25.4, 4);
+
+    $('nf-result').innerHTML =
+      '<span class="primary-val">' + equivStr + '</span>' +
+      '<span class="sub-val">mm/pulse (pulse equivalent for NinjaFence)</span>';
+
+    $('nf-metrics').innerHTML = [
+      ['Resolution', fmtPlain(1000 / lastSteps, 4), 'µm/pulse'],
+      ['Steps / mm', stepsStr, 'steps/mm'],
+      ['Steps / inch', stepsPerInchStr, 'steps/in'],
+      ['Pulses / motor rev', fmtPlain(N, 4), ''],
+      ['Travel / motor rev', fmtPlain(L / r, 6), 'mm'],
+      ['Travel / output rev', fmtPlain(L, 6), 'mm']
+    ].map(([k, x, u]) =>
+      '<div class="row"><span>' + k + '</span><b>' + x + (u ? ' ' + u : '') + '</b></div>'
+    ).join('');
+
+    const nStr = fmtPlain(N, 6);
+    const rStr = fmtPlain(r, 6);
+    const lStr = fmtPlain(L, 6);
+    let lLine = '';
+    if (drive === 0) {
+      lLine = 'L = ' + lStr + ' mm';
+    } else if (drive === 1) {
+      lLine = 'L = ' + v('pitch') + ' × ' + v('pulley') + ' ' + eqSign(L, lStr) + ' ' + lStr + ' mm';
+    } else {
+      const h = v('helix');
+      lLine = h > 0
+        ? 'L = π × ' + v('module') + ' × ' + v('teeth') + ' ÷ cos(' + h + '°) ' + eqSign(L, lStr) + ' ' + lStr + ' mm'
+        : 'L = π × ' + v('module') + ' × ' + v('teeth') + ' ' + eqSign(L, lStr) + ' ' + lStr + ' mm';
+    }
+
+    $('nf-math').innerHTML =
+      (direct ? 'N = ' + nStr : 'N = 360 ÷ ' + v('angle') + ' × ' + v('micro') + ' ' + eqSign(N, nStr) + ' ' + nStr) +
+      '<br>i = ' + v('inputRev') + ' ÷ ' + v('outRev') + ' ' + eqSign(r, rStr) + ' ' + rStr +
+      '<br>' + lLine +
+      '<br>mm/pulse = L ÷ (N × i) ' + eqSign(lastEquiv, equivStr) + ' ' + equivStr +
+      '<br>steps/mm = 1 ÷ mm/pulse ' + eqSign(lastSteps, stepsStr) + ' ' + stepsStr;
+  }
+
+  async function copyValue(valStr, btn, origText) {
+    try {
+      await navigator.clipboard.writeText(valStr);
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = origText; }, 1400);
+    } catch {
+      prompt('Copy this value', valStr);
+    }
+  }
+
+  root.addEventListener('input', e => {
+    if (e.target.tagName === 'INPUT' && e.target.dataset.key) {
+      vals[e.target.dataset.key] = e.target.value;
+      calc();
+    }
+  });
+  $('nf-mode').addEventListener('change', render);
+  $('nf-reset').addEventListener('click', () => {
+    Object.keys(vals).forEach(k => delete vals[k]);
+    drive = 0;
+    $('nf-mode').selectedIndex = 0;
+    render();
+  });
+  $('nf-copy-equiv').addEventListener('click', () => {
+    copyValue(fmtPlain(lastEquiv, 6), $('nf-copy-equiv'), 'Copy pulse equivalent (mm/pulse)');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
