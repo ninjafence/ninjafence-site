@@ -41,7 +41,7 @@
       <div class="nav-section">
         <div class="nav-title">Tool</div>
         <ul class="nav-list">
-          <li><a href="steps-per-mm.html">Pulse Equivalent Calculator</a></li>
+          <li><a href="steps-per-mm.html">Stepper Motor Calculator</a></li>
         </ul>
       </div>
     </aside>
@@ -81,8 +81,8 @@
             <tr><td><span class="code">EN</span></td><td>Stepper driver enable output; not currently used by the G1 firmware.</td></tr>
             <tr><td><span class="code">DIR</span></td><td>Stepper driver direction output.</td></tr>
             <tr><td><span class="code">PUL</span></td><td>Stepper driver pulse output.</td></tr>
-            <tr><td><span class="code">Sig</span></td><td>Limit input. A HIGH level stops fence movement.</td></tr>
-            <tr><td><span class="code">Din</span></td><td>WS2812 data output; supports up to four LEDs.</td></tr>
+            <tr><td><span class="code">Sig</span></td><td>Active-low limit input. A LOW level stops fence movement.</td></tr>
+            <tr><td><span class="code">Din</span></td><td>WS2812 data output; supports up to 3 LEDs.</td></tr>
             <tr><td><span class="code">D0</span></td><td>Digital output 0; HIGH while NinjaFence is moving.</td></tr>
             <tr><td><span class="code">D1</span></td><td>Digital output 1; LOW while NinjaFence is moving.</td></tr>
             <tr><td><span class="code">HMI UART</span></td><td>Connection for the 4.3-inch touchscreen. <span class="code">V</span> is +5 V and <span class="code">G</span> is ground.</td></tr>

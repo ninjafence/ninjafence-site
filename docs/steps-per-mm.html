@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pulse Equivalent Calculator · NinjaFence</title>
+<title>Stepper Motor Calculator · NinjaFence</title>
+<link rel="stylesheet" href="docs.css">
 <style>
   /* Scoped to #nf-calc so it embeds cleanly inside ninjafence.cc/docs/tools/ */
   #nf-calc, #nf-calc * { box-sizing: border-box; }
   body {
-    margin: 0;
-    background: #f4f6f9;
-    color: #0f172a;
+    min-height: 100vh;
     font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   #nf-calc {
@@ -34,24 +33,24 @@
     gap: 6px;
     font-size: 13.5px;
     font-weight: 600;
-    color: #475569;
+    color: var(--link);
     text-decoration: none;
     margin-bottom: 6px;
     transition: color .15s;
   }
-  #nf-calc .nf-back:hover { color: #2563eb; }
+  #nf-calc .nf-back:hover { color: #c8fff0; }
   #nf-calc h1 {
     font-size: clamp(24px, 3.8vw, 34px);
     font-weight: 800;
     letter-spacing: -0.6px;
     margin: 0;
     line-height: 1.2;
-    color: #0f172a;
+    color: var(--text);
   }
   #nf-calc .nf-subtitle {
     margin: 4px 0 0;
     font-size: 14px;
-    color: #64748b;
+    color: var(--muted);
   }
   #nf-calc button, #nf-calc select, #nf-calc input {
     font: inherit;
@@ -316,7 +315,7 @@
   <div class="nf-header">
     <div>
       <a class="nf-back" href="index.html">← Back to Docs</a>
-      <h1>Pulse Equivalent Calculator</h1>
+      <h1>Stepper Motor Calculator</h1>
       <p class="nf-subtitle">Calculate stepper motor pulse equivalent (<b>mm/pulse</b>) to configure your NinjaFence controller.</p>
     </div>
     <button type="button" class="nf-reset" id="nf-reset">Reset</button>
