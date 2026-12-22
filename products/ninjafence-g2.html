@@ -4,44 +4,133 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NinjaFence-Motion-G2 | NinjaFence</title>
+  <meta
+    name="description"
+    content="NinjaFence-Motion-G2 is a touchscreen controller in development for motorized table saw fences."
+  />
   <link rel="icon" href="../assets/icons/favicon.ico" type="image/x-icon" />
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
+
   <header class="topbar">
     <div class="container nav">
-      <a class="brand" href="../index.html"><span class="brand-mark"></span><span>NinjaFence</span></a>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"></span>
+        <span>NinjaFence</span>
+      </a>
       <nav class="nav-links">
         <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#log">Build Log</a>
         <a href="../docs/">Docs</a>
+        <a href="https://ninjafence.discourse.group/" target="_blank" rel="noopener noreferrer">Community ↗</a>
         <a href="../about.html">About</a>
         <a href="../index.html#contact">Contact</a>
       </nav>
       <a class="btn btn-secondary" href="../docs/">Open docs</a>
     </div>
   </header>
-  <section class="page">
-    <div class="container grid-2">
-      <div class="panel card">
-        <span class="tag">In development</span>
-        <h1 style="font-size:44px;margin-top:14px">NinjaFence-Motion-G2</h1>
-        <p class="lead">Next-generation version with a touchscreen UI, stronger architecture, and a more polished user experience.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="../docs/">Read docs</a>
-          <a class="btn btn-secondary" href="mailto:your@email.com">Contact</a>
+
+  <main class="page">
+    <div class="container">
+
+      <!-- HERO -->
+      <section class="section">
+        <div class="grid-2" style="align-items:stretch;">
+
+          <!-- LEFT: TEXT -->
+          <div class="panel card">
+            <span class="tag">In development</span>
+            <h1 style="font-size:clamp(26px,6vw,44px);overflow-wrap:anywhere;margin-top:14px">NinjaFence-Motion-G2</h1>
+
+            <p class="lead" style="max-width:none;">
+              I'm developing the G2, the next generation of NinjaFence for automated table saw fence positioning. It uses an entirely new hardware and software architecture.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#video">Watch preview</a>
+              <a class="btn btn-secondary" href="mailto:ejngnng@gmail.com">Contact</a>
+              <a class="btn btn-secondary" href="../docs/">Docs</a>
+            </div>
+          </div>
+
+          <!-- RIGHT: IMAGE -->
+          <div class="panel card">
+            <img
+              src="../assets/images/products/ninjafence-g2/ninjafence-g2-ui.png"
+              alt="NinjaFence-Motion-G2 touchscreen controller"
+              style="width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.08);"
+            />
+          </div>
+
         </div>
-      </div>
-      <div class="panel card text-block">
-        <h2>Suggested next edits</h2>
-        <ul>
-          <li>Replace placeholder description with your real product summary</li>
-          <li>Add product photo or install photo</li>
-          <li>Link this page to a matching docs section</li>
-          <li>Add current ordering / shipping note</li>
-        </ul>
-      </div>
+      </section>
+
+      <section class="section" id="video">
+        <div class="panel card">
+          <h2>Development preview</h2>
+          <p style="color:var(--muted);">
+            <a href="https://www.youtube.com/watch?v=UxPyuXHIwyQ" target="_blank" rel="noopener noreferrer">Watch the G2 preview on YouTube &#8599;</a>
+          </p>
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/UxPyuXHIwyQ"
+              title="NinjaFence-Motion-G2 development preview"
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY IT MATTERS -->
+      <section class="section">
+        <div class="grid-2">
+
+          <div class="panel card text-block">
+            <h2>Why it matters</h2>
+            <p>When you change saw blades, you may need to enter a different set of blade dimensions.</p>
+            <p>With the planned blade profiles, you'll be able to save each blade's dimensions once and recall them the next time you install it.</p>
+          </div>
+
+          <div class="panel card text-block">
+            <h2>Planned features</h2>
+            <ul>
+              <li>A smoother, more responsive touchscreen</li>
+              <li>Multiple saw blade profiles you can save and recall</li>
+              <li>Expanded I/O for additional machine control and automation</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="panel card text-block">
+          <h2>Current status</h2>
+          <p>The G2 is still in development. I'm refining the touchscreen interface.</p>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section">
+        <div class="panel cta">
+          <h2>Interested in NinjaFence G2?</h2>
+          <p class="lead">
+            Tell me which table saw you use and what you would like to see in the G2.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:ejngnng@gmail.com">Email me</a>
+            <a class="btn btn-secondary" href="../index.html#projects">Back</a>
+          </div>
+        </div>
+      </section>
+
     </div>
-  </section>
+  </main>
+
   <footer class="footer">
     <div class="container footer-inner">
       <div><strong>NinjaFence</strong><span>© 2026 NinjaFence. Built for real woodworking.</span></div>
@@ -54,5 +143,6 @@
       </nav>
     </div>
   </footer>
+
 </body>
 </html>
