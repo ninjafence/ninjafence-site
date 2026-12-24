@@ -1,101 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NinjaFence Motion G1 UI Guide | NinjaFence Docs</title>
-  <link rel="icon" href="../assets/icons/favicon.ico" type="image/x-icon" />
-  <link rel="stylesheet" href="docs.css" />
+  <meta charset="utf-8">
+  <title>NinjaFence Motion G1 documentation</title>
+  <script>location.replace("g1/v1.0.7/ui-guide.html" + location.search + location.hash)</script>
+  <meta http-equiv="refresh" content="0; url=g1/v1.0.7/ui-guide.html">
 </head>
-<body>
-  <div class="layout">
-    <aside class="sidebar">
-      <a class="brand" href="index.html">NinjaFence Docs</a>
-      <a class="home-link" href="../index.html">Back to homepage</a>
-
-      <div class="nav-section">
-        <div class="nav-title">NinjaFence Motion</div>
-        <div class="nav-group">
-          <span class="nav-group-label">NinjaFence Motion G1</span>
-          <ul class="nav-sublist">
-            <li><a href="ninjafence-g1.html">Overview</a></li>
-            <li><a href="calibration.html">Calibration</a></li>
-            <li><a href="ui-guide.html" class="active">UI Guide</a></li>
-          </ul>
-        </div>
-        <div class="nav-group">
-          <span class="nav-group-label">NinjaFence Motion G2</span>
-          <ul class="nav-sublist">
-            <li><a href="ninjafence-g2.html">Overview</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="nav-section">
-        <div class="nav-title">NinjaDCC</div>
-        <ul class="nav-list">
-          <li><a href="ninjadcc.html">Overview</a></li>
-        </ul>
-      </div>
-
-      <div class="nav-section">
-        <div class="nav-title">Tool</div>
-        <ul class="nav-list">
-          <li><a href="steps-per-mm.html">Stepper Motor Calculator</a></li>
-        </ul>
-      </div>
-    </aside>
-
-    <main class="content">
-      <h1>NinjaFence Motion G1 UI Guide</h1>
-      <p class="lead">NinjaFence-Motion-G1 provides a 4.3-inch touchscreen for everyday positioning and a built-in web interface for machine configuration, calibration, testing, and firmware updates.</p>
-
-      <h2>4.3-inch touchscreen</h2>
-      <p>Use the touchscreen to enter a target fence position and make fine adjustments. The controller supports Jog+ and Jog− movement in 0.1 mm increments.</p>
-      <figure class="doc-figure">
-        <img src="../assets/images/products/ninjafence-g1/ninjafence_touchscreen.png" alt="NinjaFence-Motion-G1 4.3-inch touchscreen interface" />
-        <figcaption>G1 touchscreen interface.</figcaption>
-      </figure>
-
-      <h2 id="web-interface">Connect to the web interface</h2>
-      <ol class="steps">
-        <li>Power on NinjaFence.</li>
-        <li>On a phone, tablet, or computer, connect to the Wi-Fi network <span class="code">NinjaFence</span>.</li>
-        <li>Enter the default Wi-Fi password <span class="code">ninjafence</span>.</li>
-        <li>Open a browser and visit <a href="http://192.168.0.1"><span class="code">192.168.0.1</span></a> or <a href="http://ninjafence.local"><span class="code">ninjafence.local</span></a>.</li>
-      </ol>
-      <div class="note">The addresses above are available only while your device is connected to the NinjaFence Wi-Fi network. If one address does not resolve, try the other.</div>
-
-      <figure class="doc-figure">
-        <img src="../assets/images/products/ninjafence-g1/ninjafence_web.png" alt="NinjaFence-Motion-G1 web configuration interface" />
-        <figcaption>G1 built-in web interface.</figcaption>
-      </figure>
-
-      <h2>Web interface sections</h2>
-      <h3>NinjaFence Configuration</h3>
-      <p>Set <strong>Stepper Pulse</strong>, movement speed, and acceleration here. For an initial Stepper Pulse value, open the <a href="steps-per-mm.html">Stepper Motor Calculator</a> and read <strong>Steps / mm</strong> (pulses/mm). The copy button copies mm/pulse, the inverse of the G1 setting. Use <a href="calibration.html">NinjaFence Calibration</a> to refine the value based on measured travel.</p>
-
-      <h3>NinjaFence Calibration</h3>
-      <p>Run a controlled movement, enter the distance the fence actually traveled, and calculate a corrected Stepper Pulse value. Follow the complete <a href="calibration.html">calibration procedure</a> before changing this setting.</p>
-
-      <h3>NinjaFence Default Configuration</h3>
-      <p>Restores the G1 defaults: 256 pulses/mm, 6400 driver steps/revolution, and a 1500 mm maximum software movement limit.</p>
-
-      <h3>NinjaFence OTA</h3>
-      <p>Use this section to update the NinjaFence firmware over the air. Keep the controller powered throughout the update and do not command movement until the update and restart have completed.</p>
-
-      <h3>NinjaFence Test</h3>
-      <p>Use the test controls during setup and troubleshooting. Keep the saw blade removed or fully lowered and make sure the complete fence path is clear before running any movement test.</p>
-
-      <h2>LED status indicator</h2>
-      <div class="status-list">
-        <div><span class="status-dot moving"></span><strong>Solid green</strong><span>NinjaFence is moving.</span></div>
-        <div><span class="status-dot idle"></span><strong>Blinking yellow</strong><span>NinjaFence is idle.</span></div>
-        <div><span class="status-dot error"></span><strong>Blinking red</strong><span>An error occurred. Use <strong>Unlock</strong> to clear the error after correcting its cause.</span></div>
-      </div>
-
-      <div class="footer">NinjaFence-Motion-G1 interface guide.</div>
-    </main>
-  </div>
-</body>
+<body><a href="g1/v1.0.7/ui-guide.html">Open G1 documentation</a></body>
 </html>
