@@ -316,7 +316,7 @@
     <div>
       <a class="nf-back" href="index.html">← Back to Docs</a>
       <h1>Stepper Motor Calculator</h1>
-      <p class="nf-subtitle">Calculate stepper motor pulse equivalent (<b>mm/pulse</b>) to configure your NinjaFence controller.</p>
+      <p class="nf-subtitle">Calculate stepper motor pulse equivalent (<b>steps/mm</b>) to configure your NinjaFence controller.</p>
     </div>
     <button type="button" class="nf-reset" id="nf-reset">Reset</button>
   </div>
@@ -344,7 +344,7 @@
     <aside>
       <h2>Controller settings</h2>
       <div id="nf-result" aria-live="polite"></div>
-      <button type="button" class="btn-primary" id="nf-copy-equiv">Copy pulse equivalent (mm/pulse)</button>
+      <button type="button" class="btn-primary" id="nf-copy-equiv">Copy pulse equivalent (steps/mm)</button>
       <div id="nf-metrics"></div>
       <details open>
         <summary>Calculation</summary>
@@ -365,7 +365,6 @@
   const $ = id => document.getElementById(id);
   let drive = 0;
   let lastSteps = 0;
-  let lastEquiv = 0;
 
   // Format without scientific notation for easy pasting into controllers
   function fmtPlain(n, maxDec = 6) {
@@ -548,12 +547,11 @@
         : (Math.PI * v('module') * v('teeth')) / Math.cos(helixRad);
 
     lastSteps = N * r / L;
-    lastEquiv = 1 / lastSteps;
 
-    const ok = allValid && [N, r, L, lastSteps, lastEquiv, L / r, 1000 / lastSteps].every(n => Number.isFinite(n) && n > 0);
+    const ok = allValid && [N, r, L, lastSteps, L / r, 1000 / lastSteps].every(n => Number.isFinite(n) && n > 0);
     const copyBtn = $('nf-copy-equiv');
     copyBtn.hidden = !ok;
-    copyBtn.textContent = 'Copy pulse equivalent (mm/pulse)';
+    copyBtn.textContent = 'Copy pulse equivalent (steps/mm)';
 
     if (!ok) {
       $('nf-result').innerHTML = '<div class="error-msg">' +
@@ -565,16 +563,14 @@
     }
 
     const stepsStr = fmtPlain(lastSteps, 6);
-    const equivStr = fmtPlain(lastEquiv, 6);
     const stepsPerInchStr = fmtPlain(lastSteps * 25.4, 4);
 
     $('nf-result').innerHTML =
-      '<span class="primary-val">' + equivStr + '</span>' +
-      '<span class="sub-val">mm/pulse (pulse equivalent for NinjaFence)</span>';
+      '<span class="primary-val">' + stepsStr + '</span>' +
+      '<span class="sub-val">steps/mm (pulse/mm)</span>';
 
     $('nf-metrics').innerHTML = [
       ['Resolution', fmtPlain(1000 / lastSteps, 4), 'µm/pulse'],
-      ['Steps / mm', stepsStr, 'steps/mm'],
       ['Steps / inch', stepsPerInchStr, 'steps/in'],
       ['Pulses / motor rev', fmtPlain(N, 4), ''],
       ['Travel / motor rev', fmtPlain(L / r, 6), 'mm'],
@@ -602,8 +598,7 @@
       (direct ? 'N = ' + nStr : 'N = 360 ÷ ' + v('angle') + ' × ' + v('micro') + ' ' + eqSign(N, nStr) + ' ' + nStr) +
       '<br>i = ' + v('inputRev') + ' ÷ ' + v('outRev') + ' ' + eqSign(r, rStr) + ' ' + rStr +
       '<br>' + lLine +
-      '<br>mm/pulse = L ÷ (N × i) ' + eqSign(lastEquiv, equivStr) + ' ' + equivStr +
-      '<br>steps/mm = 1 ÷ mm/pulse ' + eqSign(lastSteps, stepsStr) + ' ' + stepsStr;
+      '<br>steps/mm = (N × i) ÷ L ' + eqSign(lastSteps, stepsStr) + ' ' + stepsStr;
   }
 
   async function copyValue(valStr, btn, origText) {
@@ -630,7 +625,7 @@
     render();
   });
   $('nf-copy-equiv').addEventListener('click', () => {
-    copyValue(fmtPlain(lastEquiv, 6), $('nf-copy-equiv'), 'Copy pulse equivalent (mm/pulse)');
+    copyValue(fmtPlain(lastSteps, 6), $('nf-copy-equiv'), 'Copy pulse equivalent (steps/mm)');
   });
 
   render();
