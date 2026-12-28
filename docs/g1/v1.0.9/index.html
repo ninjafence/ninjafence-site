@@ -55,9 +55,34 @@
     <main class="content">
       <h1>NinjaFence Motion G1 Overview</h1>
       <p class="firmware-label">Firmware v1.0.9 <span>Latest</span></p>
-      <p class="note">This guide is in preparation. For controllers running firmware v1.0.7, see the <a href="../v1.0.7/index.html">v1.0.7 guide</a>.</p>
+      <p class="lead"><strong>NinjaFence Motion G1</strong> uses a stepper motor to position your table saw fence. Enter a target position or move the fence a set distance from its current position.</p>
 
-      <!-- Add v1.0.9 documentation here. Remove the preparation notice when ready. -->
+      <figure class="doc-figure">
+        <img src="../../../assets/images/docs/g1/v1.0.9/overview.jpeg" width="2688" height="1512" alt="NinjaFence Motion G1 table saw fence system" />
+      </figure>
+
+      <h2>What's new in v1.0.9</h2>
+      <ul>
+        <li><strong>Updated controls.</strong> The Web UI has larger controls on mobile and can scan for nearby Wi-Fi networks. The touchscreen shows the current position to three decimal places.</li>
+        <li><strong>Relative moves.</strong> Choose a preset distance or enter a custom offset, then move left or right. To shift the fence 2 mm to the right, enter 2 mm and choose the right arrow.</li>
+        <li><strong>Smoother motion.</strong> The fence starts and slows down more smoothly. When you press <strong>STOP</strong>, the motor slows to a stop with less vibration.</li>
+        <li><strong>Saved Home position.</strong> Select <strong>Set Home</strong> to mark the current position as zero. The controller keeps this reference even when powered off. Select <strong>Home</strong> to return to it.</li>
+      </ul>
+      <div class="note">If the fence moves while power is off, verify its physical position and use <strong>Set Home</strong> at the intended zero point before resuming absolute moves.</div>
+
+      <h2>Wiring</h2>
+      <p>Disconnect power before wiring.</p>
+      <figure class="doc-figure">
+        <a href="../../../assets/images/docs/g1/v1.0.9/wiring.svg">
+          <img src="../../../assets/images/docs/g1/v1.0.9/wiring.svg" width="1340" height="704" alt="G1 wiring diagram showing the 24 V power supply, controller, touchscreen, stepper driver and motor" />
+        </a>
+      </figure>
+
+      <h2>Next steps</h2>
+      <div class="link-cards">
+        <a href="calibration.html"><strong>Calibration</strong><span>G1 calibration guide for v1.0.9</span></a>
+        <a href="ui-guide.html"><strong>UI Guide</strong><span>Touchscreen and Web UI guide for v1.0.9</span></a>
+      </div>
     </main>
   </div>
 </body>
