@@ -55,9 +55,101 @@
     <main class="content">
       <h1>NinjaFence Motion G1 UI Guide</h1>
       <p class="firmware-label">Firmware v1.0.9 <span>Latest</span></p>
-      <p class="note">This guide is in preparation. For controllers running firmware v1.0.7, see the <a href="../v1.0.7/ui-guide.html">v1.0.7 guide</a>.</p>
+      <p class="lead">Use the 4.3-inch touchscreen for everyday fence adjustments. The web interface gives you the same motion controls plus Wi-Fi setup, calibration and firmware updates.</p>
 
-      <!-- Add v1.0.9 documentation here. Remove the preparation notice when ready. -->
+      <h2>4.3-inch touchscreen</h2>
+      <div class="g1-panel">
+      <figure class="doc-figure">
+        <a href="../../../assets/images/docs/g1/v1.0.9/touchscreen.jpeg" target="_blank" rel="noopener">
+          <img src="../../../assets/images/docs/g1/v1.0.9/touchscreen.jpeg" alt="G1 touchscreen with the position readout, target, offset, jog, Home and STOP buttons" loading="lazy" />
+        </a>
+        <figcaption><strong>Front-panel controls</strong> &mdash; Select the photo to enlarge it.</figcaption>
+      </figure>
+        <div>
+          <p><strong>Current Position</strong> shows the distance from Home in millimetres, to three decimal places.</p>
+          <p><strong>Target</strong> &mdash; Enter the position you want, then tap <strong>MOVE TO POSITION</strong>. A target of 300 moves the fence to 300 mm from Home.</p>
+          <p><strong>OFFSET</strong> &mdash; Choose 1, 5, 10 or 50 mm, then tap <strong>Move Left</strong> or <strong>Move Right</strong> to shift the fence by that distance.</p>
+          <p><strong>Jog Left / Jog Right</strong> &mdash; Tap once for a 0.1 mm adjustment. Hold to repeat.</p>
+          <p><strong>Set Home</strong> saves the current position as zero across restarts. <strong>Home</strong> moves back to that zero.</p>
+          <p><strong>STOP</strong> slows the fence to a stop during a move.</p>
+        </div>
+      </div>
+
+      <h2 id="web-interface">Connect to the web interface</h2>
+      <ol>
+        <li>Power on the controller. On your phone or computer, select the hotspot named <span class="code">NinjaFence-XXXX</span>. The last four characters identify your controller.</li>
+        <li>Enter the default password <span class="code">ninjafence</span>. Stay connected if your device reports that the network has no internet access.</li>
+        <li>Open <a href="http://192.168.4.1/">http://192.168.4.1</a> in your browser. You can also use <a href="http://ninjafence.local/">http://ninjafence.local</a> on devices that support local names.</li>
+      </ol>
+
+      <h2 id="control">Control</h2>
+      <p>Check the system status and <strong>Current Position</strong> before moving. The current position uses your saved Home reference. <strong>Machine Position</strong> shows the controller's separate machine coordinate.</p>
+      <div class="g1-panel">
+      <figure class="doc-figure">
+        <a href="../../../assets/images/docs/g1/v1.0.9/control.png" target="_blank" rel="noopener">
+          <img src="../../../assets/images/docs/g1/v1.0.9/control.png" alt="Web Control tab showing 120 mm and a 10 mm relative offset" loading="lazy" />
+        </a>
+        <figcaption><strong>Control</strong> &mdash; The target below each arrow previews the new position.</figcaption>
+      </figure>
+        <div>
+          <p><strong>Target Position</strong> &mdash; Enter the final position in millimetres and select <strong>MOVE TO POSITION</strong>.</p>
+          <p><strong>Relative Offset</strong> &mdash; Enter a distance or choose a preset. Starting at 120 mm with a 10 mm offset, <strong>Move Left</strong> takes you to 110 mm and <strong>Move Right</strong> takes you to 130 mm.</p>
+          <p><strong>Manual Control &amp; Homing</strong> &mdash; Use the Jog buttons for 0.1 mm steps. Select <strong>Set Home</strong> and confirm to save zero. Select <strong>Home</strong> to return there.</p>
+          <p><strong>STOP</strong> interrupts the current move. Wait for the fence to stop before entering another command.</p>
+        </div>
+      </div>
+      <div class="note">If the fence moved while power was off, check its physical position and set zero again. Home returns to the saved coordinate without searching for a sensor.</div>
+
+      <h2>Settings</h2>
+      <p>Select <strong>Settings</strong> or the gear icon. Expand a section to see its controls.</p>
+      <h3>Wi-Fi Settings</h3>
+      <p>To use your workshop network, select <strong>Wi-Fi Scan</strong>, choose the network, enter its password and select <strong>Connect</strong>. You can also type the network name into <strong>SSID</strong>.</p>
+      <p>Once connected, join the same network on your phone or computer and open the <strong>Access URL</strong> under <strong>Router Wi-Fi (STA)</strong>. The separate <strong>Device Hotspot (AP)</strong> panel shows the direct connection details.</p>
+      <figure class="doc-figure web-screenshot">
+        <a href="../../../assets/images/docs/g1/v1.0.9/wifi.png" target="_blank" rel="noopener">
+          <img src="../../../assets/images/docs/g1/v1.0.9/wifi.png" alt="Wi-Fi Settings with router status, device hotspot, network scan and connection form" loading="lazy" />
+        </a>
+        <figcaption><strong>Wi-Fi Settings</strong> &mdash; This example shows a direct hotspot connection before router setup.</figcaption>
+      </figure>
+      <h3>Motion Parameters</h3>
+      <p>Use the <a href="../../steps-per-mm.html">Stepper Motor Calculator</a> to estimate <strong>Steps per mm</strong>. The factory setting for <strong>Maximum speed</strong> is <strong>20 mm/s</strong>. You can raise it up to the firmware limit of <strong>100 mm/s</strong>. Choose a speed within the displayed range and select <strong>Save settings</strong>.</p>
+      <figure class="doc-figure web-screenshot">
+        <a href="../../../assets/images/docs/g1/v1.0.9/motion-parameters.png" target="_blank" rel="noopener">
+          <img src="../../../assets/images/docs/g1/v1.0.9/motion-parameters.png" alt="Steps per mm set to 256 and maximum speed set to 20 mm/s with a range of 20 to 100 mm/s" loading="lazy" />
+        </a>
+      </figure>
+
+      <h3>Travel Calibration</h3>
+      <p>Run a measured move and select <strong>Calculate and save</strong> to correct the travel distance. Follow the <a href="calibration.html">calibration procedure</a> for the full sequence and a worked example.</p>
+      <figure class="doc-figure web-screenshot">
+        <a href="../../../assets/images/docs/g1/v1.0.9/travel-calibration.png" target="_blank" rel="noopener">
+          <img src="../../../assets/images/docs/g1/v1.0.9/travel-calibration.png" alt="Move 100 mm, enter measured travel, then calculate and save" loading="lazy" />
+        </a>
+      </figure>
+
+      <h3>Factory Defaults</h3>
+      <p><strong>Restore defaults</strong> resets the pulse setting to 256 steps/mm and maximum speed to 20 mm/s. Wi-Fi settings stay unchanged. Check the travel limit and repeat calibration before using the fence.</p>
+      <figure class="doc-figure web-screenshot">
+        <a href="../../../assets/images/docs/g1/v1.0.9/factory-defaults.png" target="_blank" rel="noopener">
+          <img src="../../../assets/images/docs/g1/v1.0.9/factory-defaults.png" alt="Default values of 256 pulses/mm, 20 mm/s and 1500 mm of travel" loading="lazy" />
+        </a>
+      </figure>
+
+      <h3>OTA Update</h3>
+      <p>With the fence stationary, choose the firmware <span class="code">.bin</span> file for your controller and select <strong>Start OTA update</strong>. Keep the controller powered and wait for the update and restart to finish before reconnecting.</p>
+      <figure class="doc-figure web-screenshot">
+        <a href="../../../assets/images/docs/g1/v1.0.9/ota-update.png" target="_blank" rel="noopener">
+          <img src="../../../assets/images/docs/g1/v1.0.9/ota-update.png" alt="Firmware file selector, Start OTA update button and progress bar" loading="lazy" />
+        </a>
+      </figure>
+
+
+      <h2>LED status indicator</h2>
+      <div class="status-list">
+        <div><span class="status-dot moving"></span><strong>Solid green</strong><span>Moving, jogging, homing or calibrating.</span></div>
+        <div><span class="status-dot idle"></span><strong>Solid yellow</strong><span>Idle or waiting for setup.</span></div>
+        <div><span class="status-dot error"></span><strong>Blinking red</strong><span>Fault or emergency stop. Check the controller status before resuming.</span></div>
+      </div>
     </main>
   </div>
 </body>

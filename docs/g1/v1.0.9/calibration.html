@@ -55,9 +55,50 @@
     <main class="content">
       <h1>NinjaFence Motion G1 Calibration</h1>
       <p class="firmware-label">Firmware v1.0.9 <span>Latest</span></p>
-      <p class="note">This guide is in preparation. For controllers running firmware v1.0.7, see the <a href="../v1.0.7/calibration.html">v1.0.7 guide</a>.</p>
+      <p class="lead">Calibrate the fence so a 100 mm command moves it 100 mm on your ruler. Start with a calculated value, then let the controller fine-tune it using a measured move.</p>
 
-      <!-- Add v1.0.9 documentation here. Remove the preparation notice when ready. -->
+      <h2>Before you begin</h2>
+      <ul>
+        <li>Check the <a href="index.html#wiring">wiring</a> and make sure the fence moves freely. Keep the saw off and clear the full path of the fence.</li>
+        <li>If you plan to use the controller's hotspot, copy the calculator result while you still have internet access.</li>
+      </ul>
+      <div class="note">
+        <strong>Recommended first step</strong>
+        <p>Open the <a href="../../steps-per-mm.html" target="_blank" rel="noopener">Stepper Motor Calculator</a>. Enter your motor specifications, driver microstep setting, drive mechanism and reduction ratio. Select <strong>Copy pulse equivalent (steps/mm)</strong>.</p>
+        <p>Connect to the <a href="ui-guide.html#web-interface">web interface</a> and open <strong>Settings</strong>. In <strong>Motion Parameters</strong>, paste the result into <strong>Steps per mm (pulse/mm)</strong>. Check the speed and select <strong>Save settings</strong>.</p>
+      </div>
+
+      <h2>Calibration procedure</h2>
+      <ol>
+        <li><strong>Mark the start.</strong> Leave enough room for the full move, with extra space in case the initial estimate is off. Mark the position of one edge of the fence on a fixed scale.</li>
+        <li><strong>Run the move.</strong> Expand <strong>Travel Calibration</strong> and select <strong>Move 100 mm</strong>. If the button shows a different distance, use that distance as your reference.</li>
+        <li><strong>Measure the travel.</strong> Wait for the fence to stop. Measure from the mark to the same edge of the fence. For example, if it moved 99.6 mm, enter <strong>99.6</strong> in <strong>Measure and enter actual travel (mm)</strong>.</li>
+        <li><strong>Calculate and save.</strong> Select <strong>Calculate and save</strong> before jogging or moving the fence again. A new move cancels the pending measurement. The controller saves the result and displays it under <strong>Calibrated steps per mm</strong>.</li>
+        <li><strong>Verify the result.</strong> Check the physical position and use <strong>Set Home</strong> at your intended zero. On the <a href="ui-guide.html#control">Control tab</a>, request a known relative move and measure it again. Repeat the calibration if the difference exceeds your tolerance.</li>
+      </ol>
+      <figure class="doc-figure web-screenshot">
+        <a href="../../../assets/images/docs/g1/v1.0.9/calibration.png" target="_blank" rel="noopener">
+          <img src="../../../assets/images/docs/g1/v1.0.9/calibration.png" alt="Settings showing Motion Parameters above the three Travel Calibration steps" loading="lazy" />
+        </a>
+        <figcaption><strong>Settings</strong> &mdash; Save the initial estimate in Motion Parameters, then enter the measured distance in Travel Calibration.</figcaption>
+      </figure>
+
+      <h2>Understanding steps per mm</h2>
+      <p>This value tells the controller how many pulses to send for each millimetre of travel. If the fence moves only 99.6 mm on a 100 mm command, it needs slightly more pulses per millimetre. Starting at 256 steps/mm, the corrected value is about 257.03 steps/mm.</p>
+      <div class="note"><strong>Calibration and Home</strong> &mdash; Calibration sets how far the fence moves. <strong>Set Home</strong> sets where the display reads zero.</div>
+
+      <h2>Default motion values</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Setting</th><th>Default</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td>Steps per mm</td><td>256</td><td>Adjustable from 10 to 1000 pulses/mm.</td></tr>
+            <tr><td>Maximum speed</td><td>20 mm/s</td><td>Use the range shown in Motion Parameters.</td></tr>
+            <tr><td>Maximum travel</td><td>1500 mm</td><td>Fixed software limit. Check the travel available on your machine.</td></tr>
+            <tr><td>Calibration move</td><td>100 mm</td><td>The Move button shows the requested distance.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </main>
   </div>
 </body>
