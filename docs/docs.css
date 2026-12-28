@@ -43,6 +43,20 @@ p,li{color:#c4d1e7}
 .doc-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#0f1a2b}
 .doc-figure figcaption{margin-top:8px;color:var(--muted);font-size:14px}
 .image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.update-steps{--badge:32px;margin:26px 0 18px}
+.update-steps section{position:relative;padding-left:calc(var(--badge) + 14px)}
+.update-steps section:not(:last-child){padding-bottom:24px}
+.update-steps section:not(:last-child)::after{
+  content:"";position:absolute;left:calc(var(--badge) / 2 - 1px);
+  top:calc(var(--badge) + 4px);bottom:4px;width:2px;background:#335266;
+}
+.update-steps h2{margin:0;color:var(--text);font-size:clamp(19px,3cqi,24px);line-height:var(--badge)}
+.update-steps h2 span{
+  position:absolute;top:0;left:0;width:var(--badge);height:var(--badge);
+  border-radius:50%;background:#087c76;color:white;text-align:center;font-size:16px;
+}
+.update-steps p,.update-steps ol{margin:6px 0 0}
+.update-steps ol{padding-left:1.4em}
 .update-photos{display:flex;gap:12px;margin-top:20px}
 .update-photos .doc-figure{flex:1;min-width:0;max-width:200px;margin:0}
 .update-photos a{display:grid;place-items:center;height:min(22cqi,150px)}
