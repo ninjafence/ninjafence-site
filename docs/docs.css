@@ -43,6 +43,10 @@ p,li{color:#c4d1e7}
 .doc-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#0f1a2b}
 .doc-figure figcaption{margin-top:8px;color:var(--muted);font-size:14px}
 .image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.update-photos{display:flex;gap:12px;margin-top:20px}
+.update-photos .doc-figure{flex:1;min-width:0;max-width:200px;margin:0}
+.update-photos a{display:grid;place-items:center;height:min(22cqi,150px)}
+.update-photos img{width:auto;max-width:100%;max-height:min(22cqi,150px)}
 .image-grid .doc-figure{margin:0}
 .image-grid img{aspect-ratio:4/3;object-fit:cover}
 .doc-figure.web-screenshot{max-width:960px;margin-inline:auto}

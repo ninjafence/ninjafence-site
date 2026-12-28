@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NinjaFence Motion G1 Touchscreen Firmware Update | NinjaFence Docs</title>
+  <link rel="icon" href="../../assets/icons/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="../docs.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html">NinjaFence Docs</a>
+      <a class="home-link" href="../../index.html">Back to homepage</a>
+
+      <div class="nav-section">
+        <div class="nav-title">NinjaFence Motion</div>
+        <div class="nav-group">
+          <span class="nav-group-label">NinjaFence Motion G1</span>
+          <ul class="nav-sublist">
+            <li><a href="v1.0.9/index.html">Overview</a></li>
+            <li><a href="v1.0.9/calibration.html">Calibration</a></li>
+            <li><a href="v1.0.9/ui-guide.html">UI Guide</a></li>
+            <li><a href="touchscreen-firmware-update.html" class="active">Touchscreen Firmware Update</a></li>
+            <li><a href="versions.html">Version History</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">NinjaFence Motion G2</span>
+          <ul class="nav-sublist">
+            <li><a href="../ninjafence-g2.html">Overview</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-title">NinjaDCC</div>
+        <ul class="nav-list">
+          <li><a href="../ninjadcc.html">Overview</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-title">Tool</div>
+        <ul class="nav-list">
+          <li><a href="../steps-per-mm.html">Stepper Motor Calculator</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <h1>NinjaFence Motion G1 Touchscreen Firmware Update</h1>
+      <p class="lead">Use a microSD card to update the touchscreen on any NinjaFence Motion G1 hardware revision.</p>
+
+      <h2>Before you begin</h2>
+      <ul>
+        <li><strong>microSD card (32 GB maximum).</strong> Supported capacities are 1 GB, 2 GB, 4 GB, 8 GB, 16 GB and 32 GB. Do not use a card larger than 32 GB.</li>
+        <li>A USB microSD card reader and a computer.</li>
+        <li>A G1 touchscreen firmware file with the <code>.tft</code> extension, such as <code>xxx.tft</code>.</li>
+      </ul>
+      <p class="warning"><strong>Power off the G1 before inserting or removing the card.</strong> Keep the power on throughout the update.</p>
+
+      <h2>1. Prepare the microSD card</h2>
+      <ol>
+        <li>Insert the card into the reader and connect it to your computer.</li>
+        <li>Back up any files you want to keep. Formatting erases the card.</li>
+        <li>Format the microSD card as <strong>FAT32</strong>.</li>
+        <li>Copy the <code>.tft</code> file to the card, then safely eject it.</li>
+      </ol>
+
+      <h2>2. Insert the card into the touchscreen</h2>
+      <p>Turn off the G1. Insert the card into the slot on the back of the touchscreen module.</p>
+
+      <h2>3. Run the update</h2>
+      <p>Turn on the G1. Leave the power on and the card in place until the touchscreen displays <strong>Update Successed!</strong></p>
+
+      <h2>4. Remove the card and restart</h2>
+      <ol>
+        <li>Turn off the G1, then remove the microSD card from the touchscreen.</li>
+        <li>Turn the G1 back on and verify that the updated touchscreen interface appears.</li>
+      </ol>
+      <p class="note">Leaving the card in the slot during startup may trigger the update again.</p>
+
+      <div class="update-photos">
+        <figure class="doc-figure">
+          <a href="../../assets/images/docs/g1/touchscreen-firmware-update/card-reader.jpg"><img src="../../assets/images/docs/g1/touchscreen-firmware-update/card-reader.jpg" alt="microSD card and USB card reader" /></a>
+          <figcaption>Step 1 &middot; Card and reader</figcaption>
+        </figure>
+        <figure class="doc-figure">
+          <a href="../../assets/images/docs/g1/touchscreen-firmware-update/card-slot.jpg"><img src="../../assets/images/docs/g1/touchscreen-firmware-update/card-slot.jpg" alt="Rear of the touchscreen with the microSD slot circled in red" loading="lazy" /></a>
+          <figcaption>Step 2 &middot; microSD slot (red arrow)</figcaption>
+        </figure>
+        <figure class="doc-figure">
+          <a href="../../assets/images/docs/g1/touchscreen-firmware-update/success.jpg"><img src="../../assets/images/docs/g1/touchscreen-firmware-update/success.jpg" alt="Touchscreen displaying Update Successed!" loading="lazy" /></a>
+          <figcaption>Step 3 &middot; Update complete</figcaption>
+        </figure>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
