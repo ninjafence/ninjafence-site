@@ -66,6 +66,9 @@ p,li{color:#c4d1e7}
 .doc-figure.web-screenshot{max-width:960px;margin-inline:auto}
 .g1-panel{display:grid;grid-template-columns:min(45%,520px) 1fr;gap:clamp(24px,3vw,56px);align-items:center}
 .g1-panel .doc-figure{margin:0}
+/* Crop the uneven white margins embedded in the v1.0.9 photo. */
+.g1-touchscreen-photo{display:block;overflow:hidden;border:1px solid var(--line);border-radius:12px}
+.g1-touchscreen-photo img{border:0;border-radius:0;transform:scale(1.042);transform-origin:10% 38%}
 @container (min-width:1200px){
   .g1-panel>div{font-size:18px}
 }
