@@ -90,13 +90,26 @@ p,li{color:#c4d1e7}
 @media (max-width:900px){
   .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
   .sidebar{position:static;height:auto;padding:14px 18px;border:0;border-bottom:1px solid var(--line)}
-  .brand,.home-link{display:inline-block;margin:0 14px 0 0}
-  .nav-section,.nav-group{margin:6px 0 0}
-  .nav-title,.nav-group-label{padding:0;margin:0}
-  .nav-list,.nav-sublist{display:flex;flex-wrap:wrap;margin:0}
-  .nav-section:has(.nav-list),.nav-group{display:flex;align-items:center;flex-wrap:wrap;column-gap:10px}
-  .nav-list a,.nav-sublist a{font-size:14px;padding:7px 6px}
-  .sidebar .firmware{margin:0}
+  .sidebar.compact{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:10px 16px}
+  .compact .brand{margin:0;font-size:18px}
+  .docs-toggle{
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:90px;
+    background:var(--accent);border:1px solid #345277;border-radius:9px;
+    color:var(--text);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
+  }
+  .docs-toggle::before{content:"";width:16px;height:2px;background:currentColor;box-shadow:0 -5px,0 5px}
+  .docs-toggle[aria-expanded="true"]::before{content:"×";width:16px;height:auto;background:none;box-shadow:none;font-size:22px}
+  #docs-menu,.compact>.firmware{grid-column:1/-1;margin:0}
+  .compact>.firmware{display:flex;align-items:center;gap:12px}
+  .compact>.firmware::before{content:"G1 firmware";color:var(--muted);font-size:14px;white-space:nowrap}
+  .compact .firmware select{min-height:44px;font-size:16px;min-width:0}
+  .home-link{margin:0;padding:11px 0}
+  .nav-section{border-top:1px solid var(--line);margin:0;padding:12px 0}
+  .nav-group{margin:0}
+  .nav-title{text-transform:uppercase;margin-bottom:4px}
+  .nav-sublist{margin-left:10px;border-left:1px solid var(--line);padding-left:6px}
+  .nav-list a,.nav-sublist a{font-size:15px;padding:10px 12px;min-height:44px}
+  .sidebar a.active{color:var(--link);font-weight:600}
   .content{padding:24px 18px 40px}
 }
 @container (max-width:600px){
