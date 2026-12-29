@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What’s New in NinjaFence Motion G1 v1.0.9 | NinjaFence</title>
+  <meta name="description" content="A bench test of Target and Offset on NinjaFence-Motion-G1, plus updates to the touchscreen, web controls, motor ramps and saved Home position." />
+  <link rel="icon" href="../assets/icons/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"></span>
+        <span>NinjaFence</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#log">Build Log</a>
+        <a href="../docs/">Docs</a>
+        <a href="https://ninjafence.discourse.group/" target="_blank" rel="noopener noreferrer">Community ↗</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="btn btn-secondary" href="../index.html#log">More posts</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <article class="panel card text-block">
+        <header class="article-header">
+          <span class="tag">Development notes</span>
+          <h1 style="font-size:44px;margin:0">What’s New in NinjaFence Motion G1 v1.0.9</h1>
+          <p class="lead">At the end of this test, the G1 still shows a target of 200 mm. The carriage is sitting at 50 mm. Both readings are right.</p>
+          <div class="article-meta"><span>December 2026</span><span>NinjaFence-Motion-G1</span><span>44-second demo</span></div>
+        </header>
+        <figure class="single-photo">
+          <a href="../assets/images/blog/g1-system-update/bench.webp"><img src="../assets/images/blog/g1-system-update/bench.webp" alt="Single-axis slide with a steel ruler, the G1 touchscreen and a tablet showing the web controls" /></a>
+          <figcaption>My test bench. In this photo the touchscreen and browser both read 120 mm. The left edge of the carriage lines up with 12 cm on the ruler.</figcaption>
+        </figure>
+        <section class="article-section">
+          <h2>Two ways I set the fence</h2>
+          <p>When I need a 200 mm strip, I know where I want the fence to end up. After a test cut, I might just want to move it 2 mm to the right. I don’t want to stop and work out a new target for that adjustment.</p>
+          <p>That distinction shaped this NinjaFence-Motion-G1 system update. <strong>Target</strong> tells the controller where to go, measured from Home. <strong>Offset</strong> tells it how far to move from where it is now. I used a 50 mm adjustment in the video so you can see the difference on the ruler.</p>
+        </section>
+        <section class="article-section">
+
+          <div>
+            <h2>Watch the left edge of the carriage</h2>
+            <p>I taped a steel ruler to the slide and used the carriage’s left edge as my pointer. The screen reads in millimeters. The large numbers on the ruler are centimeters.</p>
+            <div class="video-embed" style="aspect-ratio:9/16;max-width:360px;margin-inline:auto">
+              <iframe src="https://www.youtube-nocookie.com/embed/ewJbiGRBuKA" title="NinjaFence-Motion-G1 Target and Offset bench test" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <p><a href="https://youtube.com/shorts/ewJbiGRBuKA?si=nnnFiO4rdd96Lo9l" target="_blank" rel="noopener noreferrer">Watch the bench test on YouTube &#8599;</a></p>
+            <div>
+              <p><strong><a href="https://www.youtube.com/watch?v=ewJbiGRBuKA&amp;t=10s" target="_blank" rel="noopener noreferrer">0:10</a> &#183; Set a target of 200 mm.</strong> Starting at zero, I enter 200 and tap Move to Position. The left edge stops at the 20 cm mark.</p>
+              <p><strong><a href="https://www.youtube.com/watch?v=ewJbiGRBuKA&amp;t=23s" target="_blank" rel="noopener noreferrer">0:23</a> &#183; Return to Home.</strong> The carriage travels back to zero. The last target stays in the input field.</p>
+              <p><strong><a href="https://www.youtube.com/watch?v=ewJbiGRBuKA&amp;t=29s" target="_blank" rel="noopener noreferrer">0:29</a> &#183; Move right by 50 mm.</strong> With Offset set to 50, I tap Move Right. The carriage stops at 5 cm and Current Position reads 50.000 mm. Target still reads 200 mm because the offset move leaves the last target unchanged.</p>
+            </div>
+            <p>The ruler gives me a quick visual check of travel. The three decimal places on the display don’t tell me the mechanical accuracy of the slide.</p>
+          </div>
+        </section>
+        <section class="article-section">
+          <figure class="single-photo">
+            <a class="g1-touchscreen-guide" href="../assets/images/blog/g1-system-update/controls.webp"><img loading="lazy" src="../assets/images/blog/g1-system-update/controls.webp" alt="Annotated 4.3-inch G1 touchscreen with Target, Offset, Jog and Home controls" /></a>
+            <figcaption>Open the <a href="../assets/images/blog/g1-system-update/controls.webp">full-size touchscreen guide</a>.</figcaption>
+          </figure>
+          <div>
+            <h2>What else changed on the G1?</h2>
+            <p>I made the web controls larger for phone screens and added a Wi-Fi network scan. On the 4.3-inch touchscreen, I can pick a 1, 5, 10 or 50 mm offset or enter a custom distance.</p>
+            <p>I also changed how the motor ramps up and slows down. The carriage starts more smoothly, and pressing Stop brings it to a gradual halt with less vibration.</p>
+            <p>The G1 now remembers the zero reference I set with <b>Set Home</b> after power is switched off. If the fence moves while the power is off, I check its position and set zero again before using Target.</p>
+            <p><a href="https://ninjafence.cc/products/ninjafence-g1.html">Explore NinjaFence-Motion-G1 →</a> &nbsp; <a href="https://ninjafence.cc/docs/g1/v1.0.9/index.html">Read the G1 v1.0.9 documentation →</a></p>
+          </div>
+        </section>
+        <aside class="article-note article-discussion">
+          <strong>What adjustment do you make most often?</strong>
+          <p>After a test cut, how far do you usually nudge your fence? I’d like to hear which offset you’d put on a shortcut button.</p>
+          <p><a href="https://ninjafence.discourse.group/" target="_blank" rel="noopener noreferrer">Join the NinjaFence community ↗</a></p>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><a href="../index.html#log">Back to Build Log</a></div>
+  </footer>
+</body>
+</html>

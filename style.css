@@ -142,6 +142,9 @@ h3{margin:0 0 10px;font-size:22px}
 .photo-grid img,.single-photo img{display:block;width:100%;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:#0a1220}
 .photo-grid figcaption,.single-photo figcaption{margin-top:10px;color:var(--muted);font-size:14px}
 .single-photo{margin-top:18px}
+/* Display the 1500 x 2000 guide area inside the 1560 x 2048 image. */
+.g1-touchscreen-guide{display:block;aspect-ratio:3/4;overflow:hidden;border-radius:18px;border:1px solid rgba(255,255,255,.08)}
+.single-photo .g1-touchscreen-guide img{width:104%;max-width:none;border:0;border-radius:0;transform:translate(-0.641%,-0.78125%)}
 @media (max-width:920px){
   h1{font-size:44px}
   .hero-grid,.grid-2,.node-row,.mini-stats,.photo-grid{grid-template-columns:1fr}
